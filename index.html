@@ -10,20 +10,25 @@
   <link rel="icon" href="icon.jpg">
   <style>
     body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
-           background:#0f172a; color:#f8fafc; font-family:-apple-system,sans-serif; text-align:center; }
-    a { color:#f8fafc; background:#1e293b; padding:12px 20px; border-radius:10px;
-        text-decoration:none; font-weight:600; display:inline-block; margin-top:12px; }
+           background:#0f172a; color:#f8fafc; font-family:-apple-system,sans-serif; text-align:center; padding:24px; }
+    img { width:120px; height:120px; border-radius:26px; margin-bottom:16px; }
+    p { color:#94a3b8; font-size:15px; margin:8px 0 20px; }
+    a { color:#0f172a; background:#f8fafc; padding:12px 24px; border-radius:12px;
+        text-decoration:none; font-weight:600; display:inline-block; }
   </style>
 </head>
 <body>
   <div>
-    <p>Opening BRZ Budget...</p>
+    <img src="icon.jpg" alt="BRZ Budget">
+    <h2 style="margin:0;">BRZ Budget</h2>
+    <p>Tap Share → Add to Home Screen to save this icon.</p>
     <a id="go" href="https://script.google.com/macros/s/AKfycbx0vzhkC_0T68i7KRv_NfD9729OCeoqV1Xa7U8FuJCLMXXM1sNFK8NS_gkTG9KidX92/exec">Open App</a>
   </div>
   <script>
     const url = "https://script.google.com/macros/s/AKfycbx0vzhkC_0T68i7KRv_NfD9729OCeoqV1Xa7U8FuJCLMXXM1sNFK8NS_gkTG9KidX92/exec";
-    document.getElementById("go").href = url;
-    window.location.replace(url);
+    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+      window.location.replace(url);
+    }
   </script>
 </body>
 </html>
